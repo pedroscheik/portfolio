@@ -261,6 +261,8 @@
   }
   .case-title{font-family:var(--display); font-weight:600; font-size:1.25rem; margin:0 0 10px; color:var(--text-dark);}
   .case-body{color:var(--text-dark-dim); font-size:0.97rem; margin:0;}
+  .case-link{display:inline-block; margin-top:16px; font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:#2E6D69; text-decoration:none; border-bottom:1px solid #3D8A85; padding-bottom:2px;}
+  .case-link:hover{color:var(--text-dark);}
   .case-metrics{
     display:flex; gap:22px; flex-wrap:wrap; margin-top:16px; padding-top:16px;
     border-top:1px dashed var(--line-light);
@@ -468,6 +470,13 @@
     <div class="pipeline reveal">
       <div class="pl-item current">
         <div class="pl-dot"></div>
+        <div class="pl-date" data-i18n="exp.date0">OCT 2026 — PRESENT</div>
+        <div class="pl-role">Senior Commercial Planner</div>
+        <div class="pl-org" data-i18n="exp.org0">Tech e-commerce · global peripherals brand account</div>
+        <div class="pl-desc" data-i18n="exp.desc0">Own the commercial results of a global peripherals brand inside a large tech e-commerce — campaigns, pricing, coupon and shipping budgets, stock and purchasing, marketing and supplier negotiation. Built a data-warehouse cockpit and automations in my first six weeks.</div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-dot"></div>
         <div class="pl-date">SEP 2025 — MAR 2026</div>
         <div class="pl-role" data-i18n="exp.role1">Digital Transformation &amp; Automation Specialist (R&amp;D)</div>
         <div class="pl-org">Ajinomoto do Brasil</div>
@@ -513,6 +522,61 @@
     </div>
 
     <div class="cases reveal">
+      <div class="case-card">
+        <div class="case-tags"><span class="tag" data-i18n="work.tag.planning">Commercial Planning</span><span class="tag" data-i18n="work.tag.dataauto">Data &amp; Automation</span></div>
+        <h3 class="case-title" data-i18n="work.c9.title">Commercial Planning Cockpit</h3>
+        <p class="case-body" data-i18n="work.c9.body">As commercial planner for a global peripherals brand in a large tech e-commerce, I replaced hand-built weekly reports with a cockpit on top of the data warehouse: brand one-pager with linked filters, near real-time campaign room, free-shipping economics per order, stock and purchasing — all using the same &quot;valid sale&quot; rule as the official source.</p>
+        <div class="case-metrics">
+          <div class="metric"><b>9</b><span data-i18n="work.c9.m1">views live in 6 weeks</span></div>
+          <div class="metric"><b>0</b><span data-i18n="work.c9.m2">divergences in the monthly closing deck</span></div>
+        </div>
+        <a class="case-link" href="cases/commercial-planning.html" data-i18n="work.case.link">Read the full case →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-tags"><span class="tag" data-i18n="work.tag.budget">Budget Control</span><span class="tag" data-i18n="work.tag.dataauto">Data &amp; Automation</span></div>
+        <h3 class="case-title" data-i18n="work.c10.title">Campaign &amp; Coupon Budget Control</h3>
+        <p class="case-body" data-i18n="work.c10.body">Coupon budgets were tracked in a separate control that never matched the sales view. I rebuilt the logic to detect each discounted unit, separated cancellations from fraud and reconciled every unit with the official control — then extended it to track several partner coupons at once against editable caps.</p>
+        <div class="case-metrics">
+          <div class="metric"><b>100%</b><span data-i18n="work.c10.m1">of coupon units reconciled with the official control</span></div>
+          <div class="metric"><b data-i18n="work.c10.m2k">Booked ≠ invoiced</b><span data-i18n="work.c10.m2">booked vs invoiced gap made visible in every view</span></div>
+        </div>
+        <a class="case-link" href="cases/commercial-planning.html" data-i18n="work.case.link">Read the full case →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-tags"><span class="tag" data-i18n="work.tag.automation">Automation</span><span class="tag" data-i18n="work.tag.supply">Supply &amp; Purchasing</span></div>
+        <h3 class="case-title" data-i18n="work.c11.title">Purchase-Order Follow-up Bot</h3>
+        <p class="case-body" data-i18n="work.c11.body">Following up purchase orders with buyers was manual and scattered across chats. I built an automation that reads the stock and stock-out base and sends one consolidated e-mail per buyer — items without an order, old orders and partial deliveries — with managers in copy, partnership-toned wording, an audit log and an on-demand round that shows what entered the order book since the last send.</p>
+        <div class="case-metrics">
+          <div class="metric"><b data-i18n="work.c11.m1k">3×/wk</b><span data-i18n="work.c11.m1">runs by itself, Monday · Wednesday · Friday</span></div>
+          <div class="metric"><b data-i18n="work.c11.m2k">1 e-mail</b><span data-i18n="work.c11.m2">per buyer, instead of item-by-item messages</span></div>
+        </div>
+        <a class="case-link" href="cases/commercial-planning.html" data-i18n="work.case.link">Read the full case →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-tags"><span class="tag" data-i18n="work.tag.pricing">Pricing Analytics</span><span class="tag" data-i18n="work.tag.stats">Statistics</span></div>
+        <h3 class="case-title" data-i18n="work.c12.title">Monthly Proposal Engine — Price, Rebate &amp; Targets</h3>
+        <p class="case-body" data-i18n="work.c12.body">Monthly proposals to the supplier relied on intuition. I built an engine that, for every item, estimates seasonality and price elasticity (weekly log-log regression with Bayesian shrinkage), searches the price that maximises total margin within competitor, rebate and stock limits, and sets a target with a known probability of being hit — rolled up by management and section.</p>
+        <div class="case-metrics">
+          <div class="metric"><b>60%</b><span data-i18n="work.c12.m1">chance per target, never above stock</span></div>
+          <div class="metric"><b data-i18n="work.c12.m2k">Price + rebate</b><span data-i18n="work.c12.m2">ideal selling price and unit rebate per item</span></div>
+        </div>
+        <a class="case-link" href="cases/commercial-planning.html" data-i18n="work.case.link">Read the full case →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-tags"><span class="tag" data-i18n="work.tag.planning">Commercial Planning</span><span class="tag" data-i18n="work.tag.negotiation">Supplier Negotiation</span></div>
+        <h3 class="case-title" data-i18n="work.c13.title">Post-Campaign Sprint &amp; Supplier Proposal</h3>
+        <p class="case-body" data-i18n="work.c13.body">After the year&#x27;s largest campaign, I classified every campaign item by gap to target and stock on hand, and generated a supplier-ready proposal sheet in one click — only the agreed columns, with price and rebate editable during the negotiation.</p>
+        <div class="case-metrics">
+          <div class="metric"><b>≈99%</b><span data-i18n="work.c13.m1">of the missing volume was already in stock</span></div>
+          <div class="metric"><b data-i18n="work.c13.m2k">Minutes</b><span data-i18n="work.c13.m2">from campaign close to a negotiation-ready proposal</span></div>
+        </div>
+        <a class="case-link" href="cases/commercial-planning.html" data-i18n="work.case.link">Read the full case →</a>
+      </div>
+
       <div class="case-card">
         <div class="case-tags"><span class="tag" data-i18n="work.tag.strategy">Strategy</span><span class="tag" data-i18n="work.tag.commercial">Commercial</span><span class="tag" data-i18n="work.tag.crossfunctional">Cross-functional Leadership</span></div>
         <h3 class="case-title" data-i18n="work.c1.title">B2B Multichannel Expansion Strategy</h3>
@@ -713,6 +777,43 @@
   /* ---------------- i18n ---------------- */
   const translations = {
     en: {
+      "work.c13.m2k":"Minutes",
+      "work.c12.m2k":"Price + rebate",
+      "work.c11.m2k":"1 e-mail",
+      "work.c11.m1k":"3×/wk",
+      "work.c10.m2k":"Booked ≠ invoiced",
+      "work.tag.planning":"Commercial Planning",
+      "work.tag.dataauto":"Data & Automation",
+      "work.tag.budget":"Budget Control",
+      "work.tag.automation":"Automation",
+      "work.tag.supply":"Supply & Purchasing",
+      "work.tag.pricing":"Pricing Analytics",
+      "work.tag.stats":"Statistics",
+      "work.tag.negotiation":"Supplier Negotiation",
+      "work.c9.title":"Commercial Planning Cockpit",
+      "work.c9.body":"As commercial planner for a global peripherals brand in a large tech e-commerce, I replaced hand-built weekly reports with a cockpit on top of the data warehouse: brand one-pager with linked filters, near real-time campaign room, free-shipping economics per order, stock and purchasing — all using the same \"valid sale\" rule as the official source.",
+      "work.c9.m1":"views live in 6 weeks",
+      "work.c9.m2":"divergences in the monthly closing deck",
+      "work.c10.title":"Campaign & Coupon Budget Control",
+      "work.c10.body":"Coupon budgets were tracked in a separate control that never matched the sales view. I rebuilt the logic to detect each discounted unit, separated cancellations from fraud and reconciled every unit with the official control — then extended it to track several partner coupons at once against editable caps.",
+      "work.c10.m1":"of coupon units reconciled with the official control",
+      "work.c10.m2":"booked vs invoiced gap made visible in every view",
+      "work.c11.title":"Purchase-Order Follow-up Bot",
+      "work.c11.body":"Following up purchase orders with buyers was manual and scattered across chats. I built an automation that reads the stock and stock-out base and sends one consolidated e-mail per buyer — items without an order, old orders and partial deliveries — with managers in copy, partnership-toned wording, an audit log and an on-demand round that shows what entered the order book since the last send.",
+      "work.c11.m1":"runs by itself, Monday · Wednesday · Friday",
+      "work.c11.m2":"per buyer, instead of item-by-item messages",
+      "work.c12.title":"Monthly Proposal Engine — Price, Rebate & Targets",
+      "work.c12.body":"Monthly proposals to the supplier relied on intuition. I built an engine that, for every item, estimates seasonality and price elasticity (weekly log-log regression with Bayesian shrinkage), searches the price that maximises total margin within competitor, rebate and stock limits, and sets a target with a known probability of being hit — rolled up by management and section.",
+      "work.c12.m1":"chance per target, never above stock",
+      "work.c12.m2":"ideal selling price and unit rebate per item",
+      "work.c13.title":"Post-Campaign Sprint & Supplier Proposal",
+      "work.c13.body":"After the year's largest campaign, I classified every campaign item by gap to target and stock on hand, and generated a supplier-ready proposal sheet in one click — only the agreed columns, with price and rebate editable during the negotiation.",
+      "work.c13.m1":"of the missing volume was already in stock",
+      "work.c13.m2":"from campaign close to a negotiation-ready proposal",
+      "work.case.link":"Read the full case →",
+      "exp.date0":"OCT 2026 — PRESENT",
+      "exp.org0":"Tech e-commerce · global peripherals brand account",
+      "exp.desc0":"Own the commercial results of a global peripherals brand inside a large tech e-commerce — campaigns, pricing, coupon and shipping budgets, stock and purchasing, marketing and supplier negotiation. Built a data-warehouse cockpit and automations in my first six weeks.",
       "nav.about":"About","nav.experience":"Experience","nav.work":"Selected Work","nav.projects":"Projects","nav.contact":"Contact",
       "hero.eyebrow":"Digital & Business Transformation · Strategy · AI",
       "hero.sub":"I connect strategy, people and technology to turn business ambition into <strong>measurable results</strong> — leading transformation, AI adoption and operational excellence initiatives across multinational organizations.",
@@ -800,6 +901,43 @@
       "footer.text":"© 2026 Pedro Enrique Scheik"
     },
     pt: {
+      "work.c13.m2k":"Minutos",
+      "work.c12.m2k":"Preço + rebate",
+      "work.c11.m2k":"1 e-mail",
+      "work.c11.m1k":"3×/semana",
+      "work.c10.m2k":"Captado ≠ faturado",
+      "work.tag.planning":"Planejamento Comercial",
+      "work.tag.dataauto":"Dados & Automação",
+      "work.tag.budget":"Controle de Verba",
+      "work.tag.automation":"Automação",
+      "work.tag.supply":"Abastecimento e Compras",
+      "work.tag.pricing":"Análise de Preço",
+      "work.tag.stats":"Estatística",
+      "work.tag.negotiation":"Negociação com Fornecedor",
+      "work.c9.title":"Cockpit de Planejamento Comercial",
+      "work.c9.body":"Como planner comercial de uma marca global de periféricos em um grande e-commerce de tecnologia, troquei reports semanais montados à mão por um cockpit sobre o data warehouse: one-pager por marca com filtros encadeados, sala de campanha em tempo quase real, economia do frete grátis por pedido, estoque e compras — tudo com a mesma regra de \"venda válida\" da fonte oficial.",
+      "work.c9.m1":"visões no ar em 6 semanas",
+      "work.c9.m2":"divergências no deck de fechamento do mês",
+      "work.c10.title":"Controle de Verba de Campanha e Cupons",
+      "work.c10.body":"A verba de cupons era controlada numa base à parte que nunca batia com a visão de vendas. Refiz a lógica para identificar cada unidade com desconto, separei cancelamento de fraude e conciliei unidade a unidade com o controle oficial — depois estendi para acompanhar vários cupons de parceiros ao mesmo tempo contra tetos editáveis.",
+      "work.c10.m1":"das unidades de cupom conciliadas com o controle oficial",
+      "work.c10.m2":"diferença captado × faturado visível em todas as visões",
+      "work.c11.title":"Robô de Acompanhamento de Pedidos de Compra",
+      "work.c11.body":"O acompanhamento de pedidos de compra com os compradores era manual e espalhado em chats. Construí uma automação que lê a base de estoque e ruptura e envia um e-mail consolidado por comprador — itens sem pedido, pedidos antigos e entregas parciais — com gestores em cópia, linguagem de parceria, trilha de auditoria e uma rodada sob demanda que mostra o que entrou em carteira desde o último envio.",
+      "work.c11.m1":"roda sozinho, segunda · quarta · sexta",
+      "work.c11.m2":"por comprador, no lugar de mensagens item a item",
+      "work.c12.title":"Motor de Proposta Mensal — Preço, Rebate e Metas",
+      "work.c12.body":"As propostas mensais ao fornecedor dependiam de intuição. Construí um motor que, para cada item, estima sazonalidade e elasticidade-preço (regressão semanal log-log com encolhimento bayesiano), busca o preço que maximiza a margem total dentro dos limites de concorrência, rebate e estoque, e define uma meta com probabilidade conhecida de ser batida — consolidada por gerência e seção.",
+      "work.c12.m1":"de chance por meta, nunca acima do estoque",
+      "work.c12.m2":"preço de venda e rebate unitário ideais por item",
+      "work.c13.title":"Sprint Pós-Campanha e Proposta ao Fornecedor",
+      "work.c13.body":"Depois da maior campanha do ano, classifiquei cada item da campanha pela falta para a meta e pelo estoque disponível, e gerei em um clique a planilha de proposta ao fornecedor — só com as colunas combinadas, com preço e rebate editáveis durante a negociação.",
+      "work.c13.m1":"do volume que faltava já estava em estoque",
+      "work.c13.m2":"do fim da campanha à proposta pronta para negociar",
+      "work.case.link":"Ler o case completo →",
+      "exp.date0":"OUT 2026 — ATUAL",
+      "exp.org0":"E-commerce de tecnologia · conta de marca global de periféricos",
+      "exp.desc0":"Responsável pelos resultados comerciais de uma marca global de periféricos dentro de um grande e-commerce de tecnologia — campanhas, preço, verba de cupons e frete, estoque e compras, marketing e negociação com o fornecedor. Construí um cockpit sobre o data warehouse e automações nas primeiras seis semanas.",
       "nav.about":"Sobre","nav.experience":"Experiência","nav.work":"Cases","nav.projects":"Projetos","nav.contact":"Contato",
       "hero.eyebrow":"Transformação de Negócios · Estratégia · IA",
       "hero.sub":"Eu conecto estratégia, pessoas e tecnologia para transformar ambição de negócio em <strong>resultados mensuráveis</strong> — liderando iniciativas de transformação, adoção de IA e excelência operacional em organizações multinacionais.",
@@ -887,6 +1025,43 @@
       "footer.text":"© 2026 Pedro Enrique Scheik"
     },
     es: {
+      "work.c13.m2k":"Minutos",
+      "work.c12.m2k":"Precio + rebate",
+      "work.c11.m2k":"1 correo",
+      "work.c11.m1k":"3×/semana",
+      "work.c10.m2k":"Captado ≠ facturado",
+      "work.tag.planning":"Planificación Comercial",
+      "work.tag.dataauto":"Datos y Automatización",
+      "work.tag.budget":"Control de Presupuesto",
+      "work.tag.automation":"Automatización",
+      "work.tag.supply":"Abastecimiento y Compras",
+      "work.tag.pricing":"Análisis de Precios",
+      "work.tag.stats":"Estadística",
+      "work.tag.negotiation":"Negociación con Proveedor",
+      "work.c9.title":"Cockpit de Planificación Comercial",
+      "work.c9.body":"Como planner comercial de una marca global de periféricos en un gran e-commerce de tecnología, reemplacé los reportes semanales hechos a mano por un cockpit sobre el data warehouse: one-pager por marca con filtros encadenados, sala de campaña casi en tiempo real, economía del envío gratis por pedido, stock y compras — todo con la misma regla de \"venta válida\" de la fuente oficial.",
+      "work.c9.m1":"vistas en producción en 6 semanas",
+      "work.c9.m2":"divergencias en el deck de cierre del mes",
+      "work.c10.title":"Control de Presupuesto de Campaña y Cupones",
+      "work.c10.body":"El presupuesto de cupones se controlaba en una base aparte que nunca coincidía con la vista de ventas. Rehice la lógica para identificar cada unidad con descuento, separé cancelación de fraude y concilié unidad por unidad con el control oficial — luego lo extendí para seguir varios cupones de socios a la vez contra topes editables.",
+      "work.c10.m1":"de las unidades de cupón conciliadas con el control oficial",
+      "work.c10.m2":"brecha captado × facturado visible en todas las vistas",
+      "work.c11.title":"Bot de Seguimiento de Órdenes de Compra",
+      "work.c11.body":"El seguimiento de órdenes de compra con los compradores era manual y disperso en chats. Construí una automatización que lee la base de stock y quiebres y envía un correo consolidado por comprador — ítems sin orden, órdenes antiguas y entregas parciales — con gerentes en copia, lenguaje de colaboración, registro de auditoría y una ronda a demanda que muestra lo que entró en cartera desde el último envío.",
+      "work.c11.m1":"corre solo, lunes · miércoles · viernes",
+      "work.c11.m2":"por comprador, en lugar de mensajes ítem por ítem",
+      "work.c12.title":"Motor de Propuesta Mensual — Precio, Rebate y Metas",
+      "work.c12.body":"Las propuestas mensuales al proveedor dependían de la intuición. Construí un motor que, para cada ítem, estima estacionalidad y elasticidad-precio (regresión semanal log-log con contracción bayesiana), busca el precio que maximiza el margen total dentro de los límites de competencia, rebate y stock, y fija una meta con probabilidad conocida de cumplirse — consolidada por gerencia y sección.",
+      "work.c12.m1":"de probabilidad por meta, nunca por encima del stock",
+      "work.c12.m2":"precio de venta y rebate unitario ideales por ítem",
+      "work.c13.title":"Sprint Post-Campaña y Propuesta al Proveedor",
+      "work.c13.body":"Después de la campaña más grande del año, clasifiqué cada ítem de la campaña por la brecha contra la meta y el stock disponible, y generé en un clic la planilla de propuesta al proveedor — solo con las columnas acordadas, con precio y rebate editables durante la negociación.",
+      "work.c13.m1":"del volumen faltante ya estaba en stock",
+      "work.c13.m2":"del cierre de la campaña a la propuesta lista para negociar",
+      "work.case.link":"Leer el caso completo →",
+      "exp.date0":"OCT 2026 — ACTUAL",
+      "exp.org0":"E-commerce de tecnología · cuenta de marca global de periféricos",
+      "exp.desc0":"Responsable de los resultados comerciales de una marca global de periféricos dentro de un gran e-commerce de tecnología — campañas, precios, presupuesto de cupones y envíos, stock y compras, marketing y negociación con el proveedor. Construí un cockpit sobre el data warehouse y automatizaciones en mis primeras seis semanas.",
       "nav.about":"Sobre mí","nav.experience":"Experiencia","nav.work":"Casos","nav.projects":"Proyectos","nav.contact":"Contacto",
       "hero.eyebrow":"Transformación de Negocio · Estrategia · IA",
       "hero.sub":"Conecto estrategia, personas y tecnología para convertir la ambición de negocio en <strong>resultados medibles</strong> — liderando iniciativas de transformación, adopción de IA y excelencia operacional en organizaciones multinacionales.",
