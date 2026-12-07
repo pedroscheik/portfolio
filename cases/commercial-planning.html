@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Planning Cockpit · Pedro Scheik</title>
+<meta name="description" content="Case study: a commercial planning cockpit and automations built on a data warehouse for a tech e-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121A24;
+    --ink-2:#0B1017;
+    --paper:#EFEAE0;
+    --paper-2:#E4DECF;
+    --accent:#E7A94C;
+    --accent-2:#4FA6A0;
+    --text-light:#E9E5DA;
+    --text-light-dim:#A9B1BE;
+    --text-dark:#1B2028;
+    --text-dark-dim:#5B6270;
+    --line-dark: rgba(233,229,218,0.14);
+    --line-light: rgba(27,32,40,0.12);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 900px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text-light);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--accent); color:var(--ink-2);}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  #top, #about, #experience, #work, #projects, #contact{ scroll-margin-top: 84px; }
+
+  /* NAV */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(18,26,36,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .mark{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:13px; letter-spacing:0.04em;
+    text-decoration:none;
+  }
+  .mark-box{
+    width:28px; height:28px; border:1px solid var(--accent-2);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent); font-size:11px; font-weight:500;
+    border-radius:3px;
+  }
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; color:var(--text-light-dim);
+    transition:color .2s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--text-light);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  .nav-right{display:flex; align-items:center; gap:22px;}
+
+  .icon-link{
+    display:flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    color:var(--text-light-dim); border:1px solid var(--line-dark);
+    transition:color .2s, border-color .2s;
+  }
+  .icon-link:hover{color:var(--text-light); border-color:var(--accent-2);}
+  .icon-link svg{width:15px; height:15px;}
+
+  /* LANG SWITCHER */
+  .lang-switch{
+    display:flex; align-items:center; border:1px solid var(--line-dark); border-radius:20px;
+    padding:3px; gap:2px;
+  }
+  .lang-btn{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.04em;
+    background:none; border:none; color:var(--text-light-dim);
+    padding:6px 11px; border-radius:16px; cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .lang-btn:hover{color:var(--text-light);}
+  .lang-btn.active{background:var(--accent); color:var(--ink-2); font-weight:500;}
+
+  
+  section{padding:88px 0;}
+  .dark{background:var(--ink); color:var(--text-light);}
+  .light{background:var(--paper); color:var(--text-dark);}
+  .hero{padding:140px 0 72px; border-bottom:1px solid var(--line-dark);}
+  .eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-2); margin:0 0 22px;}
+  .eyebrow::before{content:"● "; color:var(--accent);}
+  h1{font-family:var(--display); font-weight:700; font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.05; margin:0 0 22px; letter-spacing:-0.01em;}
+  .hero-sub{font-size:clamp(1.05rem,2vw,1.25rem); max-width:700px; color:var(--text-light-dim); margin:0 0 40px;}
+  .hero-sub strong{color:var(--text-light); font-weight:500;}
+  .meta{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; border-top:1px solid var(--line-dark); padding-top:24px;}
+  .meta div{font-size:.95rem;} .meta b{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:6px;}
+  .kicker{font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-2); margin:0 0 12px;}
+  .light .kicker{color:#3D8A85;}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3.2vw,2.2rem); margin:0 0 18px; letter-spacing:-0.01em;}
+  .lead{color:var(--text-dark-dim); max-width:720px; margin:0 0 28px;}
+  .dark .lead{color:var(--text-light-dim);}
+  .pains{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+  .pains li{background:#fff; border:1px solid var(--line-light); border-radius:8px; padding:18px 20px; font-size:.95rem; color:var(--text-dark);}
+  .pains li::before{content:"—"; color:#3D8A85; font-family:var(--mono); margin-right:8px;}
+  .mock{border:1px solid var(--line-dark); border-radius:10px; padding:18px; margin:0 0 32px; background:var(--ink-2); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;}
+  .mk{height:64px; border-radius:6px; background:rgba(233,229,218,.06); border:1px solid var(--line-dark); position:relative; overflow:hidden;}
+  .mk::after{content:""; position:absolute; left:12px; top:14px; width:42%; height:6px; border-radius:3px; background:rgba(233,229,218,.25); box-shadow:0 18px 0 0 var(--accent);}
+  .mk.wide{grid-column:span 2; height:160px;} .mk.tall{grid-column:span 2; height:160px;}
+  .bars{position:absolute; left:14px; right:14px; bottom:14px; top:44px; display:flex; align-items:flex-end; gap:6px;}
+  .bars i{flex:1; background:var(--accent-2); border-radius:3px 3px 0 0; opacity:.85;}
+  .bars i:nth-child(3n){background:var(--accent);}
+  .rows{position:absolute; left:14px; right:14px; top:44px; display:flex; flex-direction:column; gap:9px;}
+  .rows i{height:8px; border-radius:4px; background:rgba(233,229,218,.14);} .rows i:nth-child(odd){width:85%;} .rows i:nth-child(3n){background:rgba(79,166,160,.5); width:62%;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;}
+  .mod{border:1px solid var(--line-dark); border-radius:8px; padding:22px; background:rgba(233,229,218,.03);}
+  .mod .n{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.08em;}
+  .mod h3{font-family:var(--display); font-weight:600; font-size:1.1rem; margin:8px 0 8px;}
+  .mod p{margin:0; color:var(--text-light-dim); font-size:.93rem;}
+  .note{font-family:var(--mono); font-size:11.5px; color:var(--text-light-dim); margin-top:22px;}
+  .steps{display:flex; flex-direction:column; gap:12px; counter-reset:s;}
+  .step{background:#fff; border:1px solid var(--line-light); border-radius:8px; padding:18px 22px; display:grid; grid-template-columns:44px 190px minmax(0,1fr); gap:16px; align-items:baseline;}
+  .step::before{counter-increment:s; content:"0" counter(s); font-family:var(--mono); font-size:13px; color:#2E6D69;}
+  .step h3{font-family:var(--display); font-size:1.02rem; margin:0; color:var(--text-dark);}
+  .step p{margin:0; font-size:.9rem; color:var(--text-dark-dim);}
+  .imps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 28px;}
+  .imp{border-top:2px solid var(--accent); padding:20px 4px 0;}
+  .imp b{display:block; font-family:var(--display); font-size:2.6rem; line-height:1; color:var(--accent); margin-bottom:12px;}
+  .imp p{margin:0; color:var(--text-light-dim); font-size:.95rem;}
+  .prs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+  .prs div{background:#fff; border:1px solid var(--line-light); border-radius:8px; padding:20px;}
+  .prs h3{font-family:var(--display); font-size:1.02rem; margin:0 0 8px; color:#2E6D69;}
+  .prs p{margin:0; font-size:.92rem; color:var(--text-dark-dim);}
+  blockquote{font-family:var(--display); font-size:clamp(1.3rem,3vw,1.9rem); line-height:1.3; margin:0 0 32px; max-width:760px; color:var(--text-light);}
+  .actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; padding:13px 22px; text-decoration:none; border-radius:3px; display:inline-flex;}
+  .btn-solid{background:var(--accent); color:var(--ink-2);} .btn-solid:hover{background:#f0ba68;}
+  .btn-line{border:1px solid var(--line-dark); color:var(--text-light);} .btn-line:hover{border-color:var(--accent-2);}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;} .chips span{font-family:var(--mono); font-size:11px; padding:4px 9px; border:1px solid var(--line-dark); border-radius:20px; color:var(--text-light-dim);}
+  footer{border-top:1px solid var(--line-dark); padding:24px 0; text-align:center; font-family:var(--mono); font-size:11px; color:var(--text-light-dim); background:var(--ink);}
+  @media (max-width:640px){ .mock{grid-template-columns:repeat(2,minmax(0,1fr));} .mk.wide,.mk.tall{grid-column:span 2;} .pains,.imps,.prs{grid-template-columns:1fr;} .step{grid-template-columns:1fr; gap:6px;} }
+
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html#work" class="mark"><span class="mark-box">PS</span> <span data-i18n="nav.back">← Back to portfolio</span></a>
+  <div class="nav-right"><div class="lang-switch" role="group" aria-label="Language selector">
+    <button class="lang-btn" data-lang="en" type="button">EN</button><button class="lang-btn" data-lang="pt" type="button">PT</button><button class="lang-btn" data-lang="es" type="button">ES</button>
+  </div></div>
+</div></nav>
+
+<header class="hero dark"><div class="wrap">
+  <p class="eyebrow" data-i18n="hero.eyebrow">Case study · Commercial planning · Tech e-commerce</p>
+  <h1 data-i18n="hero.title">From scattered data to a decision in one click</h1>
+  <p class="hero-sub" data-i18n-html="hero.sub">As the commercial planner for a global peripherals brand inside a large Brazilian tech e-commerce, I built a <strong>commercial cockpit and a set of automations</strong> on top of the data warehouse — in my first six weeks in the role.</p>
+  <div class="meta">
+    <div><b data-i18n="meta.role.k">Role</b><span data-i18n="meta.role.v">Senior Commercial Planner</span></div>
+    <div><b data-i18n="meta.time.k">Timeframe</b><span data-i18n="meta.time.v">~6 weeks · Nov–Dec 2026</span></div>
+    <div><b data-i18n="meta.users.k">Used by</b><span data-i18n="meta.users.v">Planning, buyers, category managers, supplier</span></div>
+    <div><b data-i18n="meta.stack.k">Stack</b><div class="chips"><span>Google Apps Script</span><span>BigQuery · SQL</span><span>JavaScript · Chart.js</span><span>Sheets · Slides · Gmail</span><span>Statistics</span></div></div>
+  </div>
+</div></header>
+
+<section class="light"><div class="wrap">
+  <p class="kicker" data-i18n="ctx.kicker">Context</p>
+  <h2 data-i18n="ctx.title">Plenty of data. No single place to decide.</h2>
+  <p class="lead" data-i18n="ctx.p">The account had everything it needed to manage performance — but spread across official sales, intraday sales, stock, stock-outs, competitor pricing, marketing, shipping subsidies and coupon budgets. Every weekly report was assembled by hand, and every reconciliation started with &quot;which number is right?&quot;.</p>
+  <ul class="pains"><li data-i18n="ctx.l1">High-volume campaigns needed coupon and shipping budgets controlled in near real time.</li><li data-i18n="ctx.l2">Cancelled orders silently changed the gap between booked and invoiced sales.</li><li data-i18n="ctx.l3">Purchase-order follow-up with buyers was manual, scattered across chats and e-mails.</li><li data-i18n="ctx.l4">Monthly proposals to the supplier relied on intuition more than on demand, price and stock.</li></ul>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <p class="kicker" data-i18n="built.kicker">What I built</p>
+  <h2 data-i18n="built.title">One cockpit, nine building blocks</h2>
+  <div class="mock" aria-hidden="true">
+    <div class="mk"></div><div class="mk"></div><div class="mk"></div><div class="mk"></div>
+    <div class="mk wide"><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:85%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:66%"></i><i style="height:58%"></i></div></div>
+    <div class="mk tall"><div class="rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="grid">
+<div class="mod"><span class="n">01</span><h3 data-i18n="built.m1.t">Brand one-pager</h3><p data-i18n="built.m1.d">Sales, margin, share of category, mix and trends, with linked filters (brand › management › section) that only show valid options.</p></div>
+<div class="mod"><span class="n">02</span><h3 data-i18n="built.m2.t">Live campaign room</h3><p data-i18n="built.m2.d">Hour-by-hour sales merging the official and the intraday base, with a booked › paid › invoiced funnel and cancellations shown apart.</p></div>
+<div class="mod"><span class="n">03</span><h3 data-i18n="built.m3.t">Coupon budget control</h3><p data-i18n="built.m3.d">Several partner coupons tracked at once against editable caps — units, budget used and remaining — with the official control rule.</p></div>
+<div class="mod"><span class="n">04</span><h3 data-i18n="built.m4.t">Free-shipping economics</h3><p data-i18n="built.m4.d">Shipping cost split across the items of each order, separating the subsidised product from the incremental items it pulled into the basket.</p></div>
+<div class="mod"><span class="n">05</span><h3 data-i18n="built.m5.t">Stock &amp; purchasing</h3><p data-i18n="built.m5.d">Coverage, stock-out risk and open purchase orders per item, using the same rule as the official stock-out report.</p></div>
+<div class="mod"><span class="n">06</span><h3 data-i18n="built.m6.t">Item analysis &amp; simulator</h3><p data-i18n="built.m6.d">Price elasticity, seasonality and the probability of hitting a target, with a what-if simulator for price and rebate.</p></div>
+<div class="mod"><span class="n">07</span><h3 data-i18n="built.m7.t">Monthly proposal engine</h3><p data-i18n="built.m7.d">For every item: ideal selling price, ideal unit rebate, an attainable target and its potential — rolled up by management and section.</p></div>
+<div class="mod"><span class="n">08</span><h3 data-i18n="built.m8.t">Post-campaign sprint</h3><p data-i18n="built.m8.d">Gap to target versus stock on hand for every campaign item, and a supplier-ready proposal sheet generated in one click.</p></div>
+<div class="mod"><span class="n">09</span><h3 data-i18n="built.m9.t">Purchase-order follow-up bot</h3><p data-i18n="built.m9.d">One consolidated e-mail per buyer, three times a week, with managers in copy, an audit trail and an on-demand round that shows what has entered the order book since the last send.</p></div>
+</div>
+  <p class="note" data-i18n="built.note">Dashboard visuals on this page are illustrative: no real figures, product names or people.</p>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <p class="kicker" data-i18n="eng.kicker">Under the hood</p>
+  <h2 data-i18n="eng.title">How the monthly proposal is calculated</h2>
+  <p class="lead" data-i18n="eng.sub">The goal: targets that are attainable without being loose — no leftover stock, no undelivered demand.</p>
+  <div class="steps"><div class="step"><h3 data-i18n="eng.s1.t">Baseline demand</h3><p data-i18n="eng.s1.d">Recent, de-seasonalised sales pace × the month&#x27;s seasonal index (item index shrunk towards its section when history is thin).</p></div><div class="step"><h3 data-i18n="eng.s2.t">Price response</h3><p data-i18n="eng.s2.d">Weekly log-log regression of units on price, controlling for category demand, blended with the section average by Bayesian shrinkage.</p></div><div class="step"><h3 data-i18n="eng.s3.t">Price &amp; rebate</h3><p data-i18n="eng.s3.d">Scan −30% to +15% and keep the price that maximises total margin, capped by the reference competitor, a rebate ceiling and stock on hand. The rebate is what restores the target margin.</p></div><div class="step"><h3 data-i18n="eng.s4.t">Attainable target</h3><p data-i18n="eng.s4.d">A lognormal projection with honest uncertainty; the target is the quantity reached with 60% probability, never above stock.</p></div><div class="step"><h3 data-i18n="eng.s5.t">Recommendation</h3><p data-i18n="eng.s5.d">Strong / Review / Don&#x27;t propose — with alerts for low-confidence elasticity, new rebates, stock to buy or excess coverage.</p></div></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <p class="kicker" data-i18n="imp.kicker">Impact</p>
+  <h2 data-i18n="imp.title">What changed</h2>
+  <div class="imps"><div class="imp"><b>100%</b><p data-i18n="imp.i1.d">of coupon units reconciled with the official control — every unit explained as discounted, not discounted, or cancelled/fraud.</p></div><div class="imp"><b>0</b><p data-i18n="imp.i2.d">divergences between the monthly closing deck and the source data — figures updated straight from the cockpit and checked line by line.</p></div><div class="imp"><b>3×</b><p data-i18n="imp.i3.d">a week, purchase-order follow-up now runs by itself: one e-mail per buyer, managers in copy, a full audit trail and partnership-toned wording.</p></div><div class="imp"><b>≈99%</b><p data-i18n="imp.i4.d">of the volume still missing to the campaign targets was already in stock — found in minutes, turning the supplier talk into a price-and-rebate negotiation instead of a purchasing one.</p></div></div>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <p class="kicker" data-i18n="pr.kicker">Principles</p>
+  <h2 data-i18n="pr.title">Rules I kept from day one</h2>
+  <div class="prs"><div><h3 data-i18n="pr.p1.t">One ruler</h3><p data-i18n="pr.p1.d">The cockpit uses exactly the same &quot;valid sale&quot; rule as the official source, so debates move from &quot;whose number&quot; to &quot;what do we do&quot;.</p></div><div><h3 data-i18n="pr.p2.t">Partner-safe by default</h3><p data-i18n="pr.p2.d">Supplier-facing views and exports never carry cost, margin or share — only what was agreed to be shared.</p></div><div><h3 data-i18n="pr.p3.t">Privacy and secrets</h3><p data-i18n="pr.p3.d">No personal customer data in any view; tokens and webhooks live in protected script properties, never in code (LGPD-minded).</p></div><div><h3 data-i18n="pr.p4.t">Honest uncertainty</h3><p data-i18n="pr.p4.d">Every projection shows its likely range and its limits; low-confidence estimates are flagged, not hidden.</p></div></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <p class="kicker" data-i18n="learn.kicker">Takeaway</p>
+  <blockquote data-i18n="learn.quote">Tools are the means. What changes results is how much time is left to negotiate, plan and act.</blockquote>
+  <div class="actions"><a class="btn btn-solid" href="../index.html#work" data-i18n="cta.back">See other cases</a><a class="btn btn-line" href="../index.html#contact" data-i18n="cta.contact">Get in touch</a></div>
+</div></section>
+
+<footer><span data-i18n="foot.note">Company names, absolute figures and personal data omitted. Visuals are illustrative.</span><br>© 2026 Pedro Enrique Scheik</footer>
+
+<script>
+const translations = {
+"en": {
+"nav.back": "← Back to portfolio",
+"hero.eyebrow": "Case study · Commercial planning · Tech e-commerce",
+"hero.title": "From scattered data to a decision in one click",
+"hero.sub": "As the commercial planner for a global peripherals brand inside a large Brazilian tech e-commerce, I built a <strong>commercial cockpit and a set of automations</strong> on top of the data warehouse — in my first six weeks in the role.",
+"meta.role.k": "Role",
+"meta.role.v": "Senior Commercial Planner",
+"meta.time.k": "Timeframe",
+"meta.time.v": "~6 weeks · Nov–Dec 2026",
+"meta.users.k": "Used by",
+"meta.users.v": "Planning, buyers, category managers, supplier",
+"meta.stack.k": "Stack",
+"ctx.kicker": "Context",
+"ctx.title": "Plenty of data. No single place to decide.",
+"ctx.p": "The account had everything it needed to manage performance — but spread across official sales, intraday sales, stock, stock-outs, competitor pricing, marketing, shipping subsidies and coupon budgets. Every weekly report was assembled by hand, and every reconciliation started with \"which number is right?\".",
+"ctx.l1": "High-volume campaigns needed coupon and shipping budgets controlled in near real time.",
+"ctx.l2": "Cancelled orders silently changed the gap between booked and invoiced sales.",
+"ctx.l3": "Purchase-order follow-up with buyers was manual, scattered across chats and e-mails.",
+"ctx.l4": "Monthly proposals to the supplier relied on intuition more than on demand, price and stock.",
+"built.kicker": "What I built",
+"built.title": "One cockpit, nine building blocks",
+"built.m1.t": "Brand one-pager",
+"built.m1.d": "Sales, margin, share of category, mix and trends, with linked filters (brand › management › section) that only show valid options.",
+"built.m2.t": "Live campaign room",
+"built.m2.d": "Hour-by-hour sales merging the official and the intraday base, with a booked › paid › invoiced funnel and cancellations shown apart.",
+"built.m3.t": "Coupon budget control",
+"built.m3.d": "Several partner coupons tracked at once against editable caps — units, budget used and remaining — with the official control rule.",
+"built.m4.t": "Free-shipping economics",
+"built.m4.d": "Shipping cost split across the items of each order, separating the subsidised product from the incremental items it pulled into the basket.",
+"built.m5.t": "Stock & purchasing",
+"built.m5.d": "Coverage, stock-out risk and open purchase orders per item, using the same rule as the official stock-out report.",
+"built.m6.t": "Item analysis & simulator",
+"built.m6.d": "Price elasticity, seasonality and the probability of hitting a target, with a what-if simulator for price and rebate.",
+"built.m7.t": "Monthly proposal engine",
+"built.m7.d": "For every item: ideal selling price, ideal unit rebate, an attainable target and its potential — rolled up by management and section.",
+"built.m8.t": "Post-campaign sprint",
+"built.m8.d": "Gap to target versus stock on hand for every campaign item, and a supplier-ready proposal sheet generated in one click.",
+"built.m9.t": "Purchase-order follow-up bot",
+"built.m9.d": "One consolidated e-mail per buyer, three times a week, with managers in copy, an audit trail and an on-demand round that shows what has entered the order book since the last send.",
+"built.note": "Dashboard visuals on this page are illustrative: no real figures, product names or people.",
+"eng.kicker": "Under the hood",
+"eng.title": "How the monthly proposal is calculated",
+"eng.sub": "The goal: targets that are attainable without being loose — no leftover stock, no undelivered demand.",
+"eng.s1.t": "Baseline demand",
+"eng.s1.d": "Recent, de-seasonalised sales pace × the month's seasonal index (item index shrunk towards its section when history is thin).",
+"eng.s2.t": "Price response",
+"eng.s2.d": "Weekly log-log regression of units on price, controlling for category demand, blended with the section average by Bayesian shrinkage.",
+"eng.s3.t": "Price & rebate",
+"eng.s3.d": "Scan −30% to +15% and keep the price that maximises total margin, capped by the reference competitor, a rebate ceiling and stock on hand. The rebate is what restores the target margin.",
+"eng.s4.t": "Attainable target",
+"eng.s4.d": "A lognormal projection with honest uncertainty; the target is the quantity reached with 60% probability, never above stock.",
+"eng.s5.t": "Recommendation",
+"eng.s5.d": "Strong / Review / Don't propose — with alerts for low-confidence elasticity, new rebates, stock to buy or excess coverage.",
+"imp.kicker": "Impact",
+"imp.title": "What changed",
+"imp.i1.k": "100%",
+"imp.i1.d": "of coupon units reconciled with the official control — every unit explained as discounted, not discounted, or cancelled/fraud.",
+"imp.i2.k": "0",
+"imp.i2.d": "divergences between the monthly closing deck and the source data — figures updated straight from the cockpit and checked line by line.",
+"imp.i3.k": "3×",
+"imp.i3.d": "a week, purchase-order follow-up now runs by itself: one e-mail per buyer, managers in copy, a full audit trail and partnership-toned wording.",
+"imp.i4.k": "≈99%",
+"imp.i4.d": "of the volume still missing to the campaign targets was already in stock — found in minutes, turning the supplier talk into a price-and-rebate negotiation instead of a purchasing one.",
+"pr.kicker": "Principles",
+"pr.title": "Rules I kept from day one",
+"pr.p1.t": "One ruler",
+"pr.p1.d": "The cockpit uses exactly the same \"valid sale\" rule as the official source, so debates move from \"whose number\" to \"what do we do\".",
+"pr.p2.t": "Partner-safe by default",
+"pr.p2.d": "Supplier-facing views and exports never carry cost, margin or share — only what was agreed to be shared.",
+"pr.p3.t": "Privacy and secrets",
+"pr.p3.d": "No personal customer data in any view; tokens and webhooks live in protected script properties, never in code (LGPD-minded).",
+"pr.p4.t": "Honest uncertainty",
+"pr.p4.d": "Every projection shows its likely range and its limits; low-confidence estimates are flagged, not hidden.",
+"learn.kicker": "Takeaway",
+"learn.quote": "Tools are the means. What changes results is how much time is left to negotiate, plan and act.",
+"cta.back": "See other cases",
+"cta.contact": "Get in touch",
+"foot.note": "Company names, absolute figures and personal data omitted. Visuals are illustrative."
+},
+"pt": {
+"nav.back": "← Voltar ao portfólio",
+"hero.eyebrow": "Case · Planejamento comercial · E-commerce de tecnologia",
+"hero.title": "Do dado espalhado à decisão em um clique",
+"hero.sub": "Como planner comercial de uma marca global de periféricos dentro de um grande e-commerce brasileiro de tecnologia, construí um <strong>cockpit comercial e um conjunto de automações</strong> sobre o data warehouse — nas minhas primeiras seis semanas na função.",
+"meta.role.k": "Papel",
+"meta.role.v": "Senior Commercial Planner",
+"meta.time.k": "Período",
+"meta.time.v": "~6 semanas · nov–dez 2026",
+"meta.users.k": "Usado por",
+"meta.users.v": "Planejamento, compradores, gerentes de categoria, fornecedor",
+"meta.stack.k": "Stack",
+"ctx.kicker": "Contexto",
+"ctx.title": "Dado de sobra. Nenhum lugar único para decidir.",
+"ctx.p": "A conta tinha tudo o que precisava para gerir performance — mas espalhado entre vendas oficiais, vendas intradiárias, estoque, ruptura, preço da concorrência, marketing, subsídio de frete e verba de cupons. Todo report semanal era montado à mão, e toda conciliação começava com \"qual número está certo?\".",
+"ctx.l1": "Campanhas de alto volume exigiam controle de verba de cupom e frete em tempo quase real.",
+"ctx.l2": "Pedidos cancelados mudavam em silêncio a diferença entre venda captada e faturada.",
+"ctx.l3": "O acompanhamento de pedidos de compra com os compradores era manual e espalhado em chats e e-mails.",
+"ctx.l4": "Propostas mensais ao fornecedor dependiam mais de intuição do que de demanda, preço e estoque.",
+"built.kicker": "O que construí",
+"built.title": "Um cockpit, nove peças",
+"built.m1.t": "One-pager por marca",
+"built.m1.d": "Venda, margem, share da categoria, mix e evolução, com filtros encadeados (marca › gerência › seção) que só mostram opções válidas.",
+"built.m2.t": "Sala de campanha ao vivo",
+"built.m2.d": "Venda hora a hora unindo a base oficial e a intradiária, com funil captado › processado › faturado e cancelados separados.",
+"built.m3.t": "Controle de verba de cupom",
+"built.m3.d": "Vários cupons de parceiros acompanhados ao mesmo tempo contra tetos editáveis — unidades, verba consumida e saldo — com a régua do controle oficial.",
+"built.m4.t": "Economia do frete grátis",
+"built.m4.d": "Custo do frete rateado entre os itens de cada pedido, separando o produto subsidiado dos itens incrementais que ele puxou para a cesta.",
+"built.m5.t": "Estoque e compras",
+"built.m5.d": "Cobertura, risco de ruptura e pedidos em carteira por item, com a mesma regra da apuração oficial de ruptura.",
+"built.m6.t": "Análise de itens e simulador",
+"built.m6.d": "Elasticidade-preço, sazonalidade e probabilidade de bater a meta, com simulador de preço e rebate.",
+"built.m7.t": "Motor de proposta do mês",
+"built.m7.d": "Para cada item: preço de venda ideal, rebate unitário ideal, meta atingível e potencial — consolidados por gerência e seção.",
+"built.m8.t": "Sprint pós-campanha",
+"built.m8.d": "Falta para a meta versus estoque disponível em cada item da campanha, e a planilha de proposta ao fornecedor gerada em um clique.",
+"built.m9.t": "Robô de acompanhamento de pedidos",
+"built.m9.d": "Um e-mail consolidado por comprador, três vezes por semana, com gestores em cópia, trilha de auditoria e rodada sob demanda que mostra o que entrou em carteira desde o último envio.",
+"built.note": "Os visuais de painel desta página são ilustrativos: sem números reais, nomes de produtos ou pessoas.",
+"eng.kicker": "Por dentro",
+"eng.title": "Como a proposta do mês é calculada",
+"eng.sub": "O objetivo: metas atingíveis sem ficar folgadas — sem sobra de estoque e sem demanda sem entrega.",
+"eng.s1.t": "Demanda base",
+"eng.s1.d": "Ritmo recente de venda sem sazonalidade × índice sazonal do mês (o do item, puxado para o da seção quando há pouco histórico).",
+"eng.s2.t": "Resposta a preço",
+"eng.s2.d": "Regressão semanal log-log de unidades contra preço, controlando a demanda da categoria, combinada com a média da seção por encolhimento bayesiano.",
+"eng.s3.t": "Preço e rebate",
+"eng.s3.d": "Varre de −30% a +15% e fica com o preço que maximiza a margem total, com travas: concorrente de referência, teto de rebate e estoque. O rebate é o que devolve a margem alvo.",
+"eng.s4.t": "Meta atingível",
+"eng.s4.d": "Projeção lognormal com incerteza honesta; a meta é a quantidade alcançada com 60% de chance, nunca acima do estoque.",
+"eng.s5.t": "Recomendação",
+"eng.s5.d": "Forte / Avaliar / Não propor — com alertas de elasticidade pouco confiável, rebate novo, estoque a comprar ou cobertura em excesso.",
+"imp.kicker": "Impacto",
+"imp.title": "O que mudou",
+"imp.i1.k": "100%",
+"imp.i1.d": "das unidades de cupom conciliadas com o controle oficial — cada unidade explicada como com desconto, sem desconto ou cancelada/fraude.",
+"imp.i2.k": "0",
+"imp.i2.d": "divergências entre o deck de fechamento do mês e a base — números atualizados direto do cockpit e conferidos linha a linha.",
+"imp.i3.k": "3×",
+"imp.i3.d": "por semana, o acompanhamento de pedidos de compra roda sozinho: um e-mail por comprador, gestores em cópia, trilha de auditoria e linguagem de parceria.",
+"imp.i4.k": "≈99%",
+"imp.i4.d": "do volume que faltava para as metas da campanha já estava em estoque — descoberto em minutos, o que transformou a conversa com o fornecedor em negociação de preço e rebate, não de compra.",
+"pr.kicker": "Princípios",
+"pr.title": "Regras que mantive desde o primeiro dia",
+"pr.p1.t": "Uma régua só",
+"pr.p1.d": "O cockpit usa exatamente a mesma regra de \"venda válida\" da fonte oficial, e a discussão sai de \"de quem é o número\" para \"o que fazemos\".",
+"pr.p2.t": "Seguro para parceiros por padrão",
+"pr.p2.d": "Visões e extrações para o fornecedor nunca levam custo, margem ou share — só o que foi combinado compartilhar.",
+"pr.p3.t": "Privacidade e segredos",
+"pr.p3.d": "Nenhum dado pessoal de cliente nas visões; tokens e webhooks ficam em propriedades protegidas do script, nunca no código (pensado para a LGPD).",
+"pr.p4.t": "Incerteza honesta",
+"pr.p4.d": "Toda projeção mostra a faixa provável e os limites; estimativas pouco confiáveis são sinalizadas, não escondidas.",
+"learn.kicker": "Aprendizado",
+"learn.quote": "Ferramenta é meio. O que muda o resultado é quanto tempo sobra para negociar, planejar e agir.",
+"cta.back": "Ver outros cases",
+"cta.contact": "Fale comigo",
+"foot.note": "Nomes de empresas, números absolutos e dados pessoais omitidos. Visuais ilustrativos."
+},
+"es": {
+"nav.back": "← Volver al portafolio",
+"hero.eyebrow": "Caso · Planificación comercial · E-commerce de tecnología",
+"hero.title": "Del dato disperso a la decisión en un clic",
+"hero.sub": "Como planner comercial de una marca global de periféricos dentro de un gran e-commerce brasileño de tecnología, construí un <strong>cockpit comercial y un conjunto de automatizaciones</strong> sobre el data warehouse — en mis primeras seis semanas en el cargo.",
+"meta.role.k": "Rol",
+"meta.role.v": "Senior Commercial Planner",
+"meta.time.k": "Período",
+"meta.time.v": "~6 semanas · nov–dic 2026",
+"meta.users.k": "Usado por",
+"meta.users.v": "Planificación, compradores, gerentes de categoría, proveedor",
+"meta.stack.k": "Stack",
+"ctx.kicker": "Contexto",
+"ctx.title": "Datos de sobra. Ningún lugar único para decidir.",
+"ctx.p": "La cuenta tenía todo lo necesario para gestionar el desempeño — pero disperso entre ventas oficiales, ventas intradía, stock, quiebres, precios de la competencia, marketing, subsidio de envío y presupuesto de cupones. Cada reporte semanal se armaba a mano, y cada conciliación empezaba con \"¿qué número es el correcto?\".",
+"ctx.l1": "Las campañas de alto volumen exigían controlar el presupuesto de cupones y envío casi en tiempo real.",
+"ctx.l2": "Los pedidos cancelados cambiaban en silencio la diferencia entre venta captada y facturada.",
+"ctx.l3": "El seguimiento de órdenes de compra con los compradores era manual y disperso entre chats y correos.",
+"ctx.l4": "Las propuestas mensuales al proveedor dependían más de la intuición que de la demanda, el precio y el stock.",
+"built.kicker": "Lo que construí",
+"built.title": "Un cockpit, nueve piezas",
+"built.m1.t": "One-pager por marca",
+"built.m1.d": "Ventas, margen, participación en la categoría, mix y evolución, con filtros encadenados (marca › gerencia › sección) que solo muestran opciones válidas.",
+"built.m2.t": "Sala de campaña en vivo",
+"built.m2.d": "Ventas hora a hora uniendo la base oficial y la intradía, con embudo captado › pagado › facturado y cancelaciones aparte.",
+"built.m3.t": "Control de presupuesto de cupones",
+"built.m3.d": "Varios cupones de socios seguidos a la vez contra topes editables — unidades, presupuesto usado y saldo — con la regla del control oficial.",
+"built.m4.t": "Economía del envío gratis",
+"built.m4.d": "Costo del envío prorrateado entre los ítems de cada pedido, separando el producto subsidiado de los ítems incrementales que sumó a la canasta.",
+"built.m5.t": "Stock y compras",
+"built.m5.d": "Cobertura, riesgo de quiebre y órdenes abiertas por ítem, con la misma regla del reporte oficial de quiebres.",
+"built.m6.t": "Análisis de ítems y simulador",
+"built.m6.d": "Elasticidad-precio, estacionalidad y probabilidad de cumplir la meta, con simulador de precio y rebate.",
+"built.m7.t": "Motor de propuesta mensual",
+"built.m7.d": "Para cada ítem: precio de venta ideal, rebate unitario ideal, meta alcanzable y su potencial — consolidados por gerencia y sección.",
+"built.m8.t": "Sprint post-campaña",
+"built.m8.d": "Brecha contra la meta versus stock disponible en cada ítem de la campaña, y la planilla de propuesta al proveedor generada en un clic.",
+"built.m9.t": "Bot de seguimiento de órdenes",
+"built.m9.d": "Un correo consolidado por comprador, tres veces por semana, con gerentes en copia, registro de auditoría y una ronda a demanda que muestra lo que entró en cartera desde el último envío.",
+"built.note": "Los visuales de panel de esta página son ilustrativos: sin cifras reales, nombres de productos ni personas.",
+"eng.kicker": "Por dentro",
+"eng.title": "Cómo se calcula la propuesta mensual",
+"eng.sub": "El objetivo: metas alcanzables sin quedar holgadas — sin stock sobrante ni demanda sin entregar.",
+"eng.s1.t": "Demanda base",
+"eng.s1.d": "Ritmo reciente de venta desestacionalizado × índice estacional del mes (el del ítem, acercado al de su sección cuando hay poco historial).",
+"eng.s2.t": "Respuesta al precio",
+"eng.s2.d": "Regresión semanal log-log de unidades contra precio, controlando la demanda de la categoría, combinada con el promedio de la sección por contracción bayesiana.",
+"eng.s3.t": "Precio y rebate",
+"eng.s3.d": "Recorre de −30% a +15% y elige el precio que maximiza el margen total, con topes: competidor de referencia, techo de rebate y stock. El rebate es lo que devuelve el margen objetivo.",
+"eng.s4.t": "Meta alcanzable",
+"eng.s4.d": "Proyección lognormal con incertidumbre honesta; la meta es la cantidad alcanzada con 60% de probabilidad, nunca por encima del stock.",
+"eng.s5.t": "Recomendación",
+"eng.s5.d": "Fuerte / Evaluar / No proponer — con alertas de elasticidad poco confiable, rebate nuevo, stock por comprar o cobertura excesiva.",
+"imp.kicker": "Impacto",
+"imp.title": "Qué cambió",
+"imp.i1.k": "100%",
+"imp.i1.d": "de las unidades de cupón conciliadas con el control oficial — cada unidad explicada como con descuento, sin descuento o cancelada/fraude.",
+"imp.i2.k": "0",
+"imp.i2.d": "divergencias entre el deck de cierre del mes y la base — cifras actualizadas directo del cockpit y revisadas línea por línea.",
+"imp.i3.k": "3×",
+"imp.i3.d": "por semana, el seguimiento de órdenes corre solo: un correo por comprador, gerentes en copia, registro de auditoría y lenguaje de colaboración.",
+"imp.i4.k": "≈99%",
+"imp.i4.d": "del volumen que faltaba para las metas de la campaña ya estaba en stock — descubierto en minutos, convirtiendo la conversación con el proveedor en una negociación de precio y rebate, no de compra.",
+"pr.kicker": "Principios",
+"pr.title": "Reglas que mantuve desde el primer día",
+"pr.p1.t": "Una sola regla",
+"pr.p1.d": "El cockpit usa exactamente la misma regla de \"venta válida\" de la fuente oficial, y la discusión pasa de \"de quién es el número\" a \"qué hacemos\".",
+"pr.p2.t": "Seguro para socios por defecto",
+"pr.p2.d": "Las vistas y exportaciones para el proveedor nunca llevan costo, margen ni participación — solo lo acordado.",
+"pr.p3.t": "Privacidad y secretos",
+"pr.p3.d": "Ningún dato personal de clientes en las vistas; tokens y webhooks viven en propiedades protegidas del script, nunca en el código (pensado para la LGPD).",
+"pr.p4.t": "Incertidumbre honesta",
+"pr.p4.d": "Toda proyección muestra su rango probable y sus límites; las estimaciones poco confiables se señalan, no se ocultan.",
+"learn.kicker": "Aprendizaje",
+"learn.quote": "La herramienta es el medio. Lo que cambia el resultado es cuánto tiempo queda para negociar, planificar y actuar.",
+"cta.back": "Ver otros casos",
+"cta.contact": "Hablemos",
+"foot.note": "Nombres de empresas, cifras absolutas y datos personales omitidos. Visuales ilustrativos."
+}
+};
+function applyLang(lang){
+  const dict = translations[lang] || translations.en;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(dict[k]!==undefined) el.textContent=dict[k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ const k=el.getAttribute('data-i18n-html'); if(dict[k]!==undefined) el.innerHTML=dict[k]; });
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-lang')===lang));
+  document.documentElement.setAttribute('lang', lang==='pt' ? 'pt-BR' : lang);
+  try { localStorage.setItem('site-lang', lang); } catch(e){}
+}
+function detectLang(){
+  let saved=null; try { saved=localStorage.getItem('site-lang'); } catch(e){}
+  if(saved && translations[saved]) return saved;
+  const nav=(navigator.language||'en').toLowerCase();
+  return nav.startsWith('pt') ? 'pt' : nav.startsWith('es') ? 'es' : 'en';
+}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLang(b.getAttribute('data-lang'))));
+applyLang(detectLang());
+</script>
+</body>
+</html>
